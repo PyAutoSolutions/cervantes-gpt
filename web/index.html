@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cervantes-GPT</title>
 <meta name="claude:search" content="App web instalable con un modelo de lenguaje tipo GPT de 816 mil parámetros, escrito desde cero y entrenado con el texto completo de Don Quijote, que corre dentro del navegador. Puedes darle un inicio de frase y verlo escribir letra por letra, ver qué letras consideraba, mirar a qué letras anteriores puso atención, medir qué tanto lo sorprende cualquier texto y ver cómo aprendió paso a paso. Parece una imprenta antigua en blanco, tinta negra y rojo bermellón.">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c4241a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cervantes-GPT">
-<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/model.json" as="fetch" crossorigin>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="model.json" as="fetch" crossorigin>
 <style>
-@font-face{font-family:"IM Fell DW Pica";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/im-fell-dw-pica-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IM Fell DW Pica";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(/fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(/fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IM Fell DW Pica";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IM Fell DW Pica";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
 </style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#141210,#f3efe8);--mute:light-dark(#6b645c,#a39b90);--red:light-dark(#c4241a,#ff5a48);--gold:light-dark(#e3a000,#f5b81c);--line:light-dark(#e6e1da,#2c2926);--panel:light-dark(#f6f3ee,#1b1917)}
@@ -300,19 +300,19 @@ $('#install').addEventListener('click',async()=>{if(!deferred)return;deferred.pr
 window.addEventListener('appinstalled',()=>{$('#install').hidden=true});
 function netState(){const on=navigator.onLine,el=$('#net');el.textContent=on?'Con internet':'Sin internet · todo sigue funcionando';el.className='pill'+(on?'':' off')}
 addEventListener('online',netState);addEventListener('offline',netState);netState();
-async function cacheState(){try{const ok=await caches.match('/model.json');const el=$('#cache');
+async function cacheState(){try{const ok=await caches.match(new URL('model.json',location.href).href);const el=$('#cache');
  if(ok){let p=false;try{p=await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){}
   el.textContent='Modelo guardado en este teléfono'+(p?' (permanente)':'');el.className='pill ok'}
  else setTimeout(cacheState,1500)}catch(e){$('#cache').textContent='Modo sin conexión no disponible aquí'}}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(cacheState).catch(e=>$('#cache').textContent='Sin modo offline: '+e.message)}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(cacheState).catch(e=>$('#cache').textContent='Sin modo offline: '+e.message)}
 else $('#cache').textContent='Este navegador no permite modo sin conexión';
 (async()=>{
  try{
-  LOG=await getJSON('/log.json');
+  LOG=await getJSON('log.json');
   $('#steps').innerHTML=LOG.samples.map(s=>`<button type="button">Paso ${s.step}</button>`).join('');
   $('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickStep([...$('#steps').children].indexOf(b))});
   pickStep(LOG.samples.length-1);
-  const raw=await getJSON('/model.json',n=>$('#out').innerHTML=`<span class="mute">Descargando el cerebro… ${(n/1048576).toFixed(2)} MB</span>`);
+  const raw=await getJSON('model.json',n=>$('#out').innerHTML=`<span class="mute">Descargando el cerebro… ${(n/1048576).toFixed(2)} MB</span>`);
   M=GPT.load(raw);M.vocab.forEach((c,i)=>stoi[c]=i);
   const nP=raw.man.reduce((a,[n,s])=>a+s.reduce((x,y)=>x*y,1),0);
   const last=LOG.val.at(-1)[1];

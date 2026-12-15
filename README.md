@@ -1,5 +1,7 @@
 # Cervantes-GPT
 
+**App:** https://pyautosolutions.github.io/cervantes-gpt/
+
 Un modelo de lenguaje tipo GPT de **816,128 parámetros**, escrito desde cero (NumPy puro, retropropagación a mano), entrenado con el *Quijote* completo y empaquetado como **app web instalable** que corre **100% dentro del teléfono**, también sin internet.
 
 ## Qué hace
@@ -16,7 +18,8 @@ Un modelo de lenguaje tipo GPT de **816,128 parámetros**, escrito desde cero (N
 
 ## Estructura
 ```
-web/            app publicada (Vercel sirve esta carpeta)
+web/            app publicada (GitHub Pages sirve esta carpeta)
+.github/        flujo que publica web/ en cada push
 src/            código del modelo y del entrenamiento
   prep.py       limpieza del corpus y vocabulario
   gpt.py        Transformer: forward y backward a mano en NumPy

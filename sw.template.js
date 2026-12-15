@@ -18,8 +18,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
     // Abrir la app: primero lo guardado (instantáneo y sin conexión); se actualiza en segundo plano.
-    e.respondWith(caches.match('/index.html').then(hit => {
-      const net = fetch(req).then(r => { if (r.ok) caches.open(CACHE).then(c => c.put('/index.html', r.clone())); return r; }).catch(() => hit);
+    e.respondWith(caches.match(new URL('index.html', self.registration.scope).href).then(hit => {
+      const net = fetch(req).then(r => { if (r.ok) caches.open(CACHE).then(c => c.put(new URL('index.html', self.registration.scope).href, r.clone())); return r; }).catch(() => hit);
       return hit || net;
     }));
     return;
