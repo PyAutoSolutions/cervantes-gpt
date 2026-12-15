@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Cervantes-GPT",
+  "short_name": "Cervantes",
+  "description": "Un GPT de 816 mil parámetros entrenado con el Quijote que corre dentro de tu celular, sin internet.",
+  "lang": "es-MX",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121110",
+  "theme_color": "#c4241a",
+  "categories": ["education", "entertainment", "productivity"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

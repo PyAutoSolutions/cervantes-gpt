@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.npz
+*.png
+!web/icons/*.png
+/test_*.py
+/t_*.png
