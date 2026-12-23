@@ -1,5 +1,5 @@
 import re, collections, json, numpy as np
-t=open('/home/claude/data/dq/2000-8.txt','rb').read().decode('latin-1')
+t=open('data/dq/2000-8.txt','rb').read().decode('latin-1')
 t=t[t.find('El ingenioso hidalgo don Quijote de la Mancha'):t.rfind('\nFin\n')]
 t=t.replace('\r','')
 paras=[re.sub(r'\s+',' ',p).strip() for p in re.split(r'\n\s*\n',t)]
